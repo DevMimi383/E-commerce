@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopSmart | Categories</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* COPY THE ENTIRE STYLE FROM THE HOME PAGE (the same CSS) */
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #f72585;
+            --accent: #4cc9f0;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --gray: #e9ecef;
+            --text: #2d3436;
+            --success: #06d6a0;
+            --warning: #ffd166;
+            --shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles - SAME AS PRODUCTS PAGE */
+        header {
+            background: linear-gradient(135deg, var(--dark) 0%, #16213e 100%);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            position: relative;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .logo-icon i {
+            font-size: 22px;
+            color: white;
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span:first-child {
+            color: white;
+        }
+
+        .logo-text span:last-child {
+            background: linear-gradient(45deg, var(--accent), var(--secondary));
+         -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Navigation Bar - SAME AS PRODUCTS PAGE */
+        nav {
+            flex-grow: 1;
+            margin: 0 40px;
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 500;
+            font-size: 16px;
+            padding: 12px 20px;
+            border-radius: 8px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-link i {
+            font-size: 14px;
+        }
+
+        /* User Actions & Cart - SAME AS PRODUCTS PAGE */
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .action-btn {
+            position: relative;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .action-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .cart-btn {
+            background: linear-gradient(45deg, var(--secondary), #ff4d9e);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent);
+            color: var(--dark);
+            font-size: 12px;
+            font-weight: 700;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* CATEGORIES PAGE SPECIFIC STYLES */
+        .page-header {
+            padding: 60px 0 30px;
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.05) 0%, rgba(76, 201, 240, 0.05) 100%);
+            margin-bottom: 40px;
+        }
+
+        .page-title {
+            font-size: 42px;
+            color: var(--dark);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 120px;
+            height: 6px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 5px;
+        }
+
+        .page-subtitle {
+            font-size: 18px;
+            color: #666;
+            max-width: 800px;
+            line-height: 1.6;
+            margin-top: 30px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .breadcrumb a:hover {
+            color: var(--secondary);
+        }
+
+        /* Category Stats */
+        .category-stats {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: var(--transition);
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+        }
+
+        .stat-info h3 {
+            font-size: 32px;
+            color: var(--dark);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-info p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Category Filter */
+        .category-filter {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .filter-title {
+            font-size: 20px;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .filter-reset {
+            background: none;
+            border: none;
+            color: var(--secondary);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            padding: 8px 16px;
+            border-radius: 8px;
+            background-color: rgba(247, 37, 133, 0.1);
+        }
+
+        .filter-reset:hover {
+            color: #ff4d9e;
+            background-color: rgba(247, 37, 133, 0.15);
+        }
+
+        .filter-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filter-tag {
+            padding: 10px 20px;
+            background: var(--gray);
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            font-weight: 500;
+        }
+
+        .filter-tag:hover, .filter-tag.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Categories Grid */
+        .categories-section {
+            padding: 40px 0 80px;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            position: relative;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            height: 280px;
+        }
+
+        .category-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-img-container {
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .category-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .category-card:hover .category-img {
+            transform: scale(1.1);
+        }
+
+        .category-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 100%);
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+
+        .category-info {
+            padding: 25px;
+        }
+
+        .category-name {
+            font-size: 22px;
+            color: var(--dark);
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .category-count {
+            font-size: 14px;
+            color: white;
+            background: var(--primary);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .category-description {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .category-stats-mini {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .category-stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .category-stat i {
+            color: var(--primary);
+        }
+
+        .view-category-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(45deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .view-category-btn:hover {
+            background: linear-gradient(45deg, var(--primary-dark), var(--primary));
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        /* Featured Categories */
+        .featured-categories {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            color: var(--dark);
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 5px;
+            background: linear-gradient(to right, var(--secondary), var(--accent));
+            border-radius: 5px;
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .featured-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            height: 120px;
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        .featured-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .featured-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .featured-info h4 {
+            font-size: 18px;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .featured-info p {
+            color: #666;
+            font-size: 13px;
+        }
+
+        /* Footer - SAME AS PRODUCTS PAGE */
+        footer {
+            background: linear-gradient(135deg, var(--dark) 0%, #16213e 100%);
+            color: white;
+            padding: 70px 0 30px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 25px;
+            color: var(--accent);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--secondary);
+            border-radius: 3px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .newsletter-form {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .newsletter-input {
+            flex-grow: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 8px 0 0 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .newsletter-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .newsletter-btn {
+            background: linear-gradient(45deg, var(--secondary), #ff4d9e);
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .newsletter-btn:hover {
+            background: linear-gradient(45deg, #ff4d9e, var(--secondary));
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
+
+        /* Cart Sidebar - SAME AS PRODUCTS PAGE */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100vh;
+            background: white;
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+            z-index: 1100;
+            transition: right 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 25px;
+            background: var(--dark);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-title {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .cart-item-info {
+            flex-grow: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .cart-item-remove {
+            color: var(--secondary);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .cart-footer {
+            padding: 25px;
+            border-top: 1px solid var(--gray);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(45deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .categories-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .featured-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+
+        @media (max-width: 992px) {
+            .header-content {
+                flex-wrap: wrap;
+            }
+            
+            nav {
+                order: 3;
+                width: 100%;
+                margin: 15px 0 0;
+            }
+            
+            .page-title {
+                font-size: 36px;
+            }
+            
+            .category-stats {
+                gap: 20px;
+            }
+            
+            .stat-card {
+                min-width: 200px;
+            }
+            
+            .categories-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-list {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 5px;
+            }
+            
+            .nav-link {
+                padding: 8px 12px;
+                font-size: 14px;
+            }
+            
+            .page-title {
+                font-size: 32px;
+            }
+            
+            .page-subtitle {
+                font-size: 16px;
+            }
+            
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-card {
+                height: 250px;
+            }
+            
+            .category-img-container {
+                height: 150px;
+            }
+            
+            .featured-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-title {
+                font-size: 28px;
+            }
+            
+            .category-stats {
+                flex-direction: column;
+            }
+            
+            .stat-card {
+                width: 100%;
+            }
+            
+            .filter-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .filter-tags {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .featured-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured-card {
+                height: 100px;
+            }
+            
+            .logo-text {
+                font-size: 22px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo-text {
+                font-size: 20px;
+            }
+            
+            .logo-icon {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .nav-link {
+                padding: 6px 10px;
+                font-size: 13px;
+            }
+            
+            .nav-link i {
+                font-size: 12px;
+            }
+            
+            .action-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+            
+            .user-actions {
+                gap: 10px;
+            }
+            
+            .page-title {
+                font-size: 24px;
+            }
+            
+            .page-header {
+                padding: 40px 0 20px;
+            }
+            
+            .category-name {
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .nav-list {
+                justify-content: space-between;
+            }
+            
+            .nav-item {
+                flex: 1;
+            }
+            
+            .nav-link {
+                justify-content: center;
+                padding: 8px 5px;
+            }
+            
+            .nav-link span {
+                display: none;
+            }
+            
+            .logo-text span:first-child {
+                display: none;
+            }
+            
+            .categories-grid {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Logo and Navigation -->
+    <header>
+        <div class="container header-content">
+            <a href="home.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                </div>
+                <div class="logo-text">
+                    <span>Shop</span><span>Smart</span>
+                </div>
+            </a>
+            
+            <nav>
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="home.html" class="nav-link">
+                            <i class="fas fa-home"></i>
+                            <span>Home</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="product.html" class="nav-link">
+                            <i class="fas fa-box"></i>
+                            <span>Products</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="categories.html" class="nav-link active">
+                            <i class="fas fa-th-large"></i>
+                            <span>Categories</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="deals.html" class="nav-link">
+                            <i class="fas fa-tag"></i>
+                            <span>Deals</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="new-arrivals.html" class="nav-link">
+                            <i class="fas fa-star"></i>
+                            <span>New Arrivals</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-link">
+                            <i class="fas fa-info-circle"></i>
+                            <span>About</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="user-actions">
+                <button class="action-btn" id="searchBtn">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="action-btn" id="userBtn">
+                    <i class="fas fa-user"></i>
+                </button>
+                <button class="action-btn" id="wishlistBtn">
+                    <i class="fas fa-heart"></i>
+                </button>
+                <button class="action-btn cart-btn" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">3</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Categories Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="home.html">Home</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Categories</span>
+            </div>
+            <h1 class="page-title fade-in">Explore Categories</h1>
+            <p class="page-subtitle fade-in">Browse through our curated collection of product categories. Find exactly what you're looking for with our organized selection of high-quality products across various domains.</p>
+        </div>
+    </section>
+
+    <!-- Category Stats -->
+    <section class="container">
+        <div class="category-stats">
+            <div class="stat-card fade-in">
+                <div class="stat-icon" style="background: linear-gradient(45deg, #4361ee, #4cc9f0);">
+                    <i class="fas fa-th-large"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="totalCategories">12</h3>
+                    <p>Total Categories</p>
+                </div>
+            </div>
+            
+            <div class="stat-card fade-in" style="animation-delay: 0.1s;">
+                <div class="stat-icon" style="background: linear-gradient(45deg, #f72585, #ff4d9e);">
+                    <i class="fas fa-box"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="totalProducts">1,240+</h3>
+                    <p>Total Products</p>
+                </div>
+            </div>
+            
+            <div class="stat-card fade-in" style="animation-delay: 0.2s;">
+                <div class="stat-icon" style="background: linear-gradient(45deg, #06d6a0, #06b689);">
+                    <i class="fas fa-tags"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="onSale">156</h3>
+                    <p>Products on Sale</p>
+                </div>
+            </div>
+            
+            <div class="stat-card fade-in" style="animation-delay: 0.3s;">
+                <div class="stat-icon" style="background: linear-gradient(45deg, #ffd166, #ffb347);">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="newArrivals">48</h3>
+                    <p>New Arrivals</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Filter -->
+    <section class="container">
+        <div class="category-filter">
+            <div class="filter-header">
+                <h2 class="filter-title">Filter Categories</h2>
+                <button class="filter-reset" id="resetFilter">
+                    <i class="fas fa-redo"></i>
+                    <span>Reset Filter</span>
+                </button>
+            </div>
+            <div class="filter-tags" id="filterTags">
+                <div class="filter-tag active" data-filter="all">All</div>
+                <div class="filter-tag" data-filter="popular">Most Popular</div>
+                <div class="filter-tag" data-filter="new">Newest</div>
+                <div class="filter-tag" data-filter="sale">On Sale</div>
+                <div class="filter-tag" data-filter="trending">Trending</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Grid -->
+    <section class="categories-section">
+        <div class="container">
+            <h2 class="section-title fade-in">All Categories</h2>
+            <div class="categories-grid" id="categoriesGrid">
+                <!-- Category cards will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section class="container featured-categories">
+        <h2 class="section-title fade-in">Featured Categories</h2>
+        <div class="featured-grid" id="featuredGrid">
+            <!-- Featured category cards will be generated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <a href="home.html" class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <div class="logo-text">
+                            <span>Shop</span><span>Smart</span>
+                        </div>
+                    </a>
+                    <p style="margin-top: 20px; color: rgba(255, 255, 255, 0.8);">Your personalized shopping destination with AI-powered recommendations tailored to your preferences.</p>
+                    <div class="social-icons" style="margin-top: 25px;">
+                        <a href="#" style="background: #3b5998;"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="background: #1da1f2;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="background: #e1306c;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="background: #0077b5;"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="home.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="product.html"><i class="fas fa-chevron-right"></i> Products</a></li>
+                        <li><a href="categories.html"><i class="fas fa-chevron-right"></i> Categories</a></li>
+                        <li><a href="deals.html"><i class="fas fa-chevron-right"></i> Deals</a></li>
+                        <li><a href="new-arrivals.html"><i class="fas fa-chevron-right"></i> New Arrivals</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Customer Service</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Shipping Policy</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Returns & Exchanges</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 20px;">Subscribe to get special offers, free giveaways, and personalized recommendations.</p>
+                    <form class="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="Your email address" required>
+                        <button type="submit" class="newsletter-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 ShopSmart. All rights reserved. | Designed with <i class="fas fa-heart" style="color: var(--secondary);"></i> for personalized shopping experiences.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3 class="cart-title">Your Cart</h3>
+            <button class="close-cart" id="closeCart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be added here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+    
+    <!-- Overlay for cart -->
+    <div class="overlay" id="overlay"></div>
+
+    <script>
+        // Categories data
+        const categories = [
+            { 
+                id: 1, 
+                name: "Electronics", 
+                productCount: 342, 
+                description: "Latest gadgets, smartphones, laptops, and cutting-edge electronic devices for modern living.",
+                image: "https://images.unsplash.com/photo-1498049794561-7780e7231661?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
+                icon: "fas fa-laptop",
+                color: "#4361ee",
+                saleCount: 45,
+                newProducts: 28,
+                rating: 4.7,
+                tags: ["popular", "trending"]
+            },
+            { 
+                id: 2, 
+                name: "Fashion & Apparel", 
+                productCount: 218, 
+                description: "Trendy clothing, shoes, accessories, and everything you need to stay stylish.",
+                image: "https://images.unsplash.com/photo-1445205170230-053b83016050?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1171&q=80",
+                icon: "fas fa-tshirt",
+                color: "#f72585",
+                saleCount: 32,
+                newProducts: 12,
+                rating: 4.5,
+                tags: ["popular", "new", "trending"]
+            },
+            { 
+                id: 3, 
+                name: "Home & Kitchen", 
+                productCount: 189, 
+                description: "Everything for your home, from furniture to kitchen appliances and decor items.",
+                image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1158&q=80",
+                icon: "fas fa-home",
+                color: "#06d6a0",
+                saleCount: 28,
+                newProducts: 15,
+                rating: 4.6,
+                tags: ["popular", "sale"]
+            },
+            { 
+                id: 4, 
+                name: "Health & Fitness", 
+                productCount: 156, 
+                description: "Equipment, supplements, and accessories to support your health and fitness journey.",
+                image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
+                icon: "fas fa-dumbbell",
+                color: "#4cc9f0",
+                saleCount: 22,
+                newProducts: 18,
+                rating: 4.8,
+                tags: ["trending", "new"]
+            },
+            { 
+                id: 5, 
+                name: "Books & Stationery", 
+                productCount: 124, 
+                description: "A vast collection of books, notebooks, pens, and all your stationery needs.",
+                image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1128&q=80",
+                icon: "fas fa-book",
+                color: "#ffd166",
+                saleCount: 15,
+                newProducts: 8,
+                rating: 4.4,
+                tags: ["sale"]
+            },
+            { 
+                id: 6, 
+                name: "Beauty & Personal Care", 
+                productCount: 98, 
+                description: "Skincare, haircare, cosmetics, and personal grooming products for your daily routine.",
+                image: "https://images.unsplash.com/photo-1522338242990-8f6c3e1534c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
+                icon: "fas fa-spa",
+                color: "#f15bb5",
+                saleCount: 24,
+                newProducts: 10,
+                rating: 4.6,
+                tags: ["popular", "trending"]
+            },
+            { 
+                id: 7, 
+                name: "Sports & Outdoors", 
+                productCount: 87, 
+                description: "Gear and equipment for all your sports activities and outdoor adventures.",
+                image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
+                icon: "fas fa-football-ball",
+                color: "#8338ec",
+                saleCount: 18,
+                newProducts: 12,
+                rating: 4.5,
+                tags: ["new"]
+            },
+            { 
+                id: 8, 
+                name: "Toys & Games", 
+                productCount: 76, 
+                description: "Fun and educational toys, games, and puzzles for all ages.",
+                image: "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
+                icon: "fas fa-gamepad",
+                color: "#ff006e",
+                saleCount: 12,
+                newProducts: 6,
+                rating: 4.7,
+                tags: ["sale"]
+            },
+            { 
+                id: 9, 
+                name: "Automotive", 
+                productCount: 65, 
+                description: "Car accessories, tools, and maintenance products for automotive enthusiasts.",
+                image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80",
+                icon: "fas fa-car",
+                color: "#3a86ff",
+                saleCount: 10,
+                newProducts: 4,
+                rating: 4.3,
+                tags: []
+            },
+            { 
+                id: 10, 
+                name: "Garden & Outdoor", 
+                productCount: 54, 
+                description: "Tools, plants, and decor to create your perfect outdoor space.",
+                image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
+                icon: "fas fa-seedling",
+                color: "#2a9d8f",
+                saleCount: 8,
+                newProducts: 5,
+                rating: 4.4,
+                tags: ["new"]
+            },
+            { 
+                id: 11, 
+                name: "Pet Supplies", 
+                productCount: 42, 
+                description: "Food, toys, and accessories for your beloved pets.",
+                image: "https://images.unsplash.com/photo-1596273315327-5f0598120d70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
+                icon: "fas fa-paw",
+                color: "#e76f51",
+                saleCount: 6,
+                newProducts: 3,
+                rating: 4.8,
+                tags: ["trending"]
+            },
+            { 
+                id: 12, 
+                name: "Office Supplies", 
+                productCount: 38, 
+                description: "Everything you need for a productive and organized workspace.",
+                image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1158&q=80",
+                icon: "fas fa-briefcase",
+                color: "#9d4edd",
+                saleCount: 5,
+                newProducts: 2,
+                rating: 4.2,
+                tags: []
+            }
+        ];
+
+        // Featured categories (top 6)
+        const featuredCategories = categories.slice(0, 6);
+
+        // DOM elements
+        const categoriesGrid = document.getElementById('categoriesGrid');
+        const featuredGrid = document.getElementById('featuredGrid');
+        const filterTags = document.querySelectorAll('.filter-tag');
+        const resetFilterBtn = document.getElementById('resetFilter');
+
+        // Stats elements
+        const totalCategoriesEl = document.getElementById('totalCategories');
+        const totalProductsEl = document.getElementById('totalProducts');
+        const onSaleEl = document.getElementById('onSale');
+        const newArrivalsEl = document.getElementById('newArrivals');
+
+        // Initialize stats
+        function initializeStats() {
+            totalCategoriesEl.textContent = categories.length;
+            
+            const totalProducts = categories.reduce((sum, category) => sum + category.productCount, 0);
+            totalProductsEl.textContent = `${totalProducts}+`;
+            
+            const totalSale = categories.reduce((sum, category) => sum + category.saleCount, 0);
+            onSaleEl.textContent = totalSale;
+            
+            const totalNew = categories.reduce((sum, category) => sum + category.newProducts, 0);
+            newArrivalsEl.textContent = totalNew;
+        }
+
+        // Generate category cards
+        function generateCategoryCards(categoriesToShow) {
+            categoriesGrid.innerHTML = '';
+            
+            categoriesToShow.forEach(category => {
+                const categoryCard = document.createElement('div');
+                categoryCard.className = 'category-card fade-in';
+                categoryCard.innerHTML = `
+                    <div class="category-img-container">
+                        <img src="${category.image}" alt="${category.name}" class="category-img">
+                        <div class="category-overlay">
+                            <div class="category-count">${category.productCount} Products</div>
+                        </div>
+                    </div>
+                    <div class="category-info">
+                        <div class="category-name">
+                            <span>${category.name}</span>
+                            <div class="category-stats-mini">
+                                <div class="category-stat">
+                                    <i class="fas fa-tag"></i>
+                                    <span>${category.saleCount} on sale</span>
+                                </div>
+                                <div class="category-stat">
+                                    <i class="fas fa-star"></i>
+                                    <span>${category.rating}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="category-description">${category.description}</p>
+                        <button class="view-category-btn" data-id="${category.id}">
+                            <i class="fas fa-arrow-right"></i>
+                            <span>Browse ${category.name}</span>
+                        </button>
+                    </div>
+                `;
+                categoriesGrid.appendChild(categoryCard);
+            });
+        }
+
+        // Generate featured category cards
+        function generateFeaturedCategories() {
+            featuredGrid.innerHTML = '';
+            
+            featuredCategories.forEach(category => {
+                const featuredCard = document.createElement('div');
+                featuredCard.className = 'featured-card fade-in';
+                featuredCard.innerHTML = `
+                    <div class="featured-icon" style="background: linear-gradient(45deg, ${category.color}, ${category.color}99);">
+                        <i class="${category.icon}"></i>
+                    </div>
+                    <div class="featured-info">
+                        <h4>${category.name}</h4>
+                        <p>${category.productCount} products</p>
+                    </div>
+                `;
+                featuredGrid.appendChild(featuredCard);
+            });
+        }
+
+        // Filter categories
+        let currentFilter = 'all';
+
+        function filterCategories() {
+            let filteredCategories = [...categories];
+            
+            if (currentFilter === 'all') {
+                generateCategoryCards(filteredCategories);
+                return;
+            }
+            
+            filteredCategories = filteredCategories.filter(category => 
+                category.tags.includes(currentFilter)
+            );
+            
+            generateCategoryCards(filteredCategories);
+        }
+
+        // Initialize page
+        function initializePage() {
+            initializeStats();
+            generateCategoryCards(categories);
+            generateFeaturedCategories();
+            
+            // Add event listeners to filter tags
+            filterTags.forEach(tag => {
+                tag.addEventListener('click', function() {
+                    filterTags.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    currentFilter = this.getAttribute('data-filter');
+                    filterCategories();
+                });
+            });
+            
+            // Reset filter
+            resetFilterBtn.addEventListener('click', function() {
+                filterTags.forEach(t => t.classList.remove('active'));
+                document.querySelector('.filter-tag[data-filter="all"]').classList.add('active');
+                currentFilter = 'all';
+                filterCategories();
+            });
+            
+            // Category button click
+            categoriesGrid.addEventListener('click', function(e) {
+                if (e.target.closest('.view-category-btn')) {
+                    const button = e.target.closest('.view-category-btn');
+                    const categoryId = parseInt(button.getAttribute('data-id'));
+                    const category = categories.find(c => c.id === categoryId);
+                    
+                    // In a real application, this would navigate to the category page
+                    // For now, we'll show an alert
+                    alert(`Navigating to ${category.name} category page with ${category.productCount} products!`);
+                    
+                    // Add animation to button
+                    const originalHTML = button.innerHTML;
+                    button.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Loading...</span>';
+                    
+                    setTimeout(() => {
+                        button.innerHTML = originalHTML;
+                    }, 1500);
+                }
+            });
+            
+            // Featured category click
+            featuredGrid.addEventListener('click', function(e) {
+                if (e.target.closest('.featured-card')) {
+                    const card = e.target.closest('.featured-card');
+                    const categoryName = card.querySelector('h4').textContent;
+                    
+                    // Find the category
+                    const category = categories.find(c => c.name === categoryName);
+                    if (category) {
+                        alert(`Navigating to ${category.name} category page!`);
+                        
+                        // Add animation to card
+                        card.style.transform = 'scale(0.95)';
+                        setTimeout(() => {
+                            card.style.transform = '';
+                        }, 300);
+                    }
+                }
+            });
+        }
+
+        // Cart functionality (similar to products page)
+        const cartBtn = document.getElementById('cartBtn');
+        const cartSidebar = document.getElementById('cartSidebar');
+        const closeCart = document.getElementById('closeCart');
+        const overlay = document.getElementById('overlay');
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+        const cartCount = document.querySelector('.cart-count');
+
+        // Sample cart items
+        let cart = [
+            { id: 1, name: "Wireless Headphones", price: 199.99, quantity: 1, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" },
+            { id: 3, name: "Organic Cotton T-Shirt", price: 29.99, quantity: 2, image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" }
+        ];
+
+        // Update cart display
+        function updateCartDisplay() {
+            cartItems.innerHTML = '';
+            let total = 0;
+            let itemCount = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                itemCount += item.quantity;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="cart-item-img">
+                    <div class="cart-item-info">
+                        <div class="cart-item-title">${item.name}</div>
+                        <div class="cart-item-price">$${item.price.toFixed(2)} x ${item.quantity}</div>
+                        <div style="font-size: 14px; color: #666;">Total: $${itemTotal.toFixed(2)}</div>
+                    </div>
+                    <button class="cart-item-remove" data-id="${item.id}">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+            
+            cartTotal.textContent = `$${total.toFixed(2)}`;
+            cartCount.textContent = itemCount;
+            
+            if(cart.length === 0) {
+                cartItems.innerHTML = '<div style="text-align: center; padding: 40px 0; color: #666;">Your cart is empty</div>';
+            }
+        }
+
+        // Cart sidebar toggle
+        cartBtn.addEventListener('click', () => {
+            cartSidebar.classList.add('active');
+            overlay.classList.add('active');
+        });
+
+        closeCart.addEventListener('click', () => {
+            cartSidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+
+        overlay.addEventListener('click', () => {
+            cartSidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+
+        // Remove item from cart
+        cartItems.addEventListener('click', function(e) {
+            if(e.target.closest('.cart-item-remove')) {
+                const button = e.target.closest('.cart-item-remove');
+                const productId = parseInt(button.getAttribute('data-id'));
+                
+                cart = cart.filter(item => item.id !== productId);
+                updateCartDisplay();
+            }
+        });
+
+        // Initialize cart display
+        updateCartDisplay();
+
+        // Initialize page when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            initializePage();
+            
+            // Initialize fade-in animations
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(el => {
+                el.style.opacity = '0';
+            });
+            
+            setTimeout(() => {
+                fadeElements.forEach(el => {
+                    el.style.opacity = '1';
+                });
+            }, 100);
+        });
+
+        // Search button functionality
+        const searchBtn = document.getElementById('searchBtn');
+        searchBtn.addEventListener('click', function() {
+            alert('Search functionality would open here!');
+            // In a real application, this would open a search modal
+        });
+
+        // User button functionality
+        const userBtn = document.getElementById('userBtn');
+        userBtn.addEventListener('click', function() {
+            alert('User account menu would open here!');
+            // In a real application, this would open a user menu or login modal
+        });
+
+        // Wishlist button functionality
+        const wishlistBtn = document.getElementById('wishlistBtn');
+        wishlistBtn.addEventListener('click', function() {
+            alert('Wishlist page would open here!');
+            // In a real application, this would navigate to the wishlist page
+        });
+    </script>
+</body>
+</html>

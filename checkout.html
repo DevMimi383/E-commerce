@@ -1,0 +1,2181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopSmart | Checkout</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* COPY THE ENTIRE STYLE FROM THE HOME PAGE (the same CSS) */
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #f72585;
+            --accent: #4cc9f0;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --gray: #e9ecef;
+            --text: #2d3436;
+            --success: #06d6a0;
+            --warning: #ffd166;
+            --shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles - SAME AS OTHER PAGES */
+        header {
+            background: linear-gradient(135deg, var(--dark) 0%, #16213e 100%);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            position: relative;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .logo-icon i {
+            font-size: 22px;
+            color: white;
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span:first-child {
+            color: white;
+        }
+
+        .logo-text span:last-child {
+            background: linear-gradient(45deg, var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Navigation Bar - SAME AS OTHER PAGES */
+        nav {
+            flex-grow: 1;
+            margin: 0 40px;
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 500;
+            font-size: 16px;
+            padding: 12px 20px;
+            border-radius: 8px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-link i {
+            font-size: 14px;
+        }
+
+        /* User Actions & Cart - SAME AS OTHER PAGES */
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .action-btn {
+            position: relative;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .action-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .cart-btn {
+            background: linear-gradient(45deg, var(--secondary), #ff4d9e);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent);
+            color: var(--dark);
+            font-size: 12px;
+            font-weight: 700;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* CHECKOUT PAGE SPECIFIC STYLES */
+        .page-header {
+            padding: 60px 0 30px;
+            background: linear-gradient(135deg, rgba(255, 209, 102, 0.05) 0%, rgba(6, 214, 160, 0.05) 100%);
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(45deg, rgba(255, 209, 102, 0.1), rgba(6, 214, 160, 0.1));
+            border-radius: 50%;
+            transform: translate(100px, -100px);
+        }
+
+        .page-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, rgba(67, 97, 238, 0.1), rgba(76, 201, 240, 0.1));
+            border-radius: 50%;
+            transform: translate(-50px, 50px);
+        }
+
+        .page-title {
+            font-size: 42px;
+            color: var(--dark);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+            z-index: 1;
+        }
+
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 120px;
+            height: 6px;
+            background: linear-gradient(to right, var(--warning), var(--success));
+            border-radius: 5px;
+        }
+
+        .page-subtitle {
+            font-size: 18px;
+            color: #666;
+            max-width: 800px;
+            line-height: 1.6;
+            margin-top: 30px;
+            z-index: 1;
+            position: relative;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #666;
+            margin-bottom: 20px;
+            z-index: 1;
+            position: relative;
+        }
+
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .breadcrumb a:hover {
+            color: var(--secondary);
+        }
+
+        /* Checkout Progress */
+        .checkout-progress {
+            margin-bottom: 50px;
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .progress-steps::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gray);
+            border-radius: 2px;
+            z-index: 1;
+        }
+
+        .progress-bar {
+            position: absolute;
+            top: 25px;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--success));
+            border-radius: 2px;
+            z-index: 2;
+            transition: width 0.5s ease;
+        }
+
+        .progress-step {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            width: 25%;
+        }
+
+        .step-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            border: 4px solid var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            color: #666;
+            margin: 0 auto 15px;
+            transition: var(--transition);
+        }
+
+        .step-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+            transition: var(--transition);
+        }
+
+        .progress-step.active .step-circle {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .progress-step.active .step-label {
+            color: var(--primary);
+        }
+
+        .progress-step.completed .step-circle {
+            border-color: var(--success);
+            background: var(--success);
+            color: white;
+        }
+
+        .progress-step.completed .step-label {
+            color: var(--success);
+        }
+
+        /* Checkout Container */
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .checkout-form-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .checkout-form-container:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .order-summary-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+            transition: var(--transition);
+        }
+
+        .order-summary-container:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Form Sections */
+        .form-section {
+            margin-bottom: 40px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--gray);
+        }
+
+        .section-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 14px;
+        }
+
+        .form-label .required {
+            color: var(--secondary);
+            margin-left: 2px;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid var(--gray);
+            border-radius: 12px;
+            font-size: 16px;
+            transition: var(--transition);
+            background: white;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%234361ee' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 20px center;
+            background-size: 16px;
+            padding-right: 50px;
+        }
+
+        /* Checkbox & Radio Styles */
+        .form-checkbox, .form-radio {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+
+        .form-checkbox input, .form-radio input {
+            margin-top: 5px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .form-checkbox label, .form-radio label {
+            font-size: 16px;
+            color: var(--text);
+            line-height: 1.6;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .form-checkbox small, .form-radio small {
+            display: block;
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* Shipping Options */
+        .shipping-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .shipping-option {
+            border: 2px solid var(--gray);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .shipping-option:hover {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.02);
+        }
+
+        .shipping-option.selected {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.05);
+        }
+
+        .shipping-radio {
+            accent-color: var(--primary);
+        }
+
+        .shipping-details {
+            flex: 1;
+        }
+
+        .shipping-title {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .shipping-price {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .shipping-time {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .shipping-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background: rgba(6, 214, 160, 0.1);
+            color: var(--success);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        /* Payment Methods */
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .payment-method {
+            border: 2px solid var(--gray);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .payment-method:hover {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.02);
+        }
+
+        .payment-method.selected {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.05);
+        }
+
+        .payment-icon {
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 10px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .payment-name {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 14px;
+        }
+
+        /* Card Payment Form */
+        .card-payment-form {
+            background: rgba(67, 97, 238, 0.02);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 20px;
+            border: 1px solid rgba(67, 97, 238, 0.1);
+        }
+
+        .card-icons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .card-icon-item {
+            width: 50px;
+            height: 30px;
+            background: white;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #666;
+            border: 1px solid var(--gray);
+        }
+
+        .card-preview {
+            background: linear-gradient(135deg, var(--dark), #16213e);
+            border-radius: 12px;
+            padding: 25px;
+            color: white;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-preview::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .card-chip {
+            width: 50px;
+            height: 35px;
+            background: linear-gradient(45deg, #ffd166, #ffb347);
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .card-number {
+            font-size: 22px;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            font-family: monospace;
+        }
+
+        .card-details {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .card-name, .card-expiry {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* Order Summary */
+        .summary-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--gray);
+        }
+
+        .summary-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: linear-gradient(45deg, var(--warning), var(--success));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .summary-title {
+            font-size: 24px;
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        /* Order Items */
+        .order-items {
+            margin-bottom: 30px;
+        }
+
+        .order-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .order-item-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .order-item-info {
+            flex: 1;
+        }
+
+        .order-item-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .order-item-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .order-item-price {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* Summary Details */
+        .summary-details {
+            margin-bottom: 30px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .summary-row.total {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark);
+            padding-top: 20px;
+            border-top: 2px solid var(--gray);
+            margin-top: 20px;
+        }
+
+        .summary-row.savings {
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .summary-row.discount {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        /* Security Badge */
+        .security-badge {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(6, 214, 160, 0.05);
+            border: 1px solid rgba(6, 214, 160, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .security-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background: var(--success);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .security-text h4 {
+            color: var(--dark);
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .security-text p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Navigation Buttons */
+        .checkout-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid var(--gray);
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+        }
+
+        .btn-secondary {
+            background: var(--gray);
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            background: #d8d8d8;
+            transform: translateY(-3px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(45deg, var(--primary-dark), var(--primary));
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.3);
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, var(--success), #06b689);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: linear-gradient(45deg, #06b689, var(--success));
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(6, 214, 160, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* Success Step */
+        .success-step {
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        .success-icon-large {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--success), #06b689);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin: 0 auto 30px;
+            animation: scaleIn 0.5s ease;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .success-title {
+            font-size: 32px;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .success-message {
+            font-size: 18px;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+
+        .order-details-card {
+            background: rgba(6, 214, 160, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+            text-align: left;
+            border: 1px solid rgba(6, 214, 160, 0.1);
+        }
+
+        .order-details-card h3 {
+            color: var(--dark);
+            margin-bottom: 20px;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .order-info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .order-info-row:last-child {
+            margin-bottom: 0;
+            padding-top: 15px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .order-info-label {
+            color: #666;
+        }
+
+        .order-info-value {
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        /* Footer - SAME AS OTHER PAGES */
+        footer {
+            background: linear-gradient(135deg, var(--dark) 0%, #16213e 100%);
+            color: white;
+            padding: 70px 0 30px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 25px;
+            color: var(--accent);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--secondary);
+            border-radius: 3px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .newsletter-form {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .newsletter-input {
+            flex-grow: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 8px 0 0 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .newsletter-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .newsletter-btn {
+            background: linear-gradient(45deg, var(--secondary), #ff4d9e);
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .newsletter-btn:hover {
+            background: linear-gradient(45deg, #ff4d9e, var(--secondary));
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
+
+        /* Cart Sidebar - SAME AS OTHER PAGES */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100vh;
+            background: white;
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+            z-index: 1100;
+            transition: right 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 25px;
+            background: var(--dark);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-title {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .cart-item-info {
+            flex-grow: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .cart-item-remove {
+            color: var(--secondary);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .cart-footer {
+            padding: 25px;
+            border-top: 1px solid var(--gray);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(45deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .order-summary-container {
+                position: static;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .header-content {
+                flex-wrap: wrap;
+            }
+            
+            nav {
+                order: 3;
+                width: 100%;
+                margin: 15px 0 0;
+            }
+            
+            .page-title {
+                font-size: 36px;
+            }
+            
+            .progress-steps {
+                max-width: 600px;
+            }
+            
+            .step-circle {
+                width: 45px;
+                height: 45px;
+                font-size: 16px;
+            }
+            
+            .step-label {
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-list {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 5px;
+            }
+            
+            .nav-link {
+                padding: 8px 12px;
+                font-size: 14px;
+            }
+            
+            .page-title {
+                font-size: 32px;
+            }
+            
+            .page-subtitle {
+                font-size: 16px;
+            }
+            
+            .checkout-form-container, .order-summary-container {
+                padding: 30px 25px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            
+            .section-title {
+                font-size: 22px;
+            }
+            
+            .summary-title {
+                font-size: 22px;
+            }
+            
+            .payment-methods {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .checkout-navigation {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .success-title {
+                font-size: 28px;
+            }
+            
+            .success-message {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-title {
+                font-size: 28px;
+            }
+            
+            .progress-steps::before, .progress-bar {
+                top: 20px;
+            }
+            
+            .step-circle {
+                width: 40px;
+                height: 40px;
+                font-size: 14px;
+                border-width: 3px;
+                margin-bottom: 10px;
+            }
+            
+            .shipping-option {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .shipping-title {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .shipping-price {
+                align-self: flex-start;
+            }
+            
+            .card-number {
+                font-size: 18px;
+            }
+            
+            .success-step {
+                padding: 40px 20px;
+            }
+            
+            .success-icon-large {
+                width: 80px;
+                height: 80px;
+                font-size: 32px;
+            }
+            
+            .logo-text {
+                font-size: 22px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo-text {
+                font-size: 20px;
+            }
+            
+            .logo-icon {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .nav-link {
+                padding: 6px 10px;
+                font-size: 13px;
+            }
+            
+            .nav-link i {
+                font-size: 12px;
+            }
+            
+            .action-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+            
+            .user-actions {
+                gap: 10px;
+            }
+            
+            .page-title {
+                font-size: 24px;
+            }
+            
+            .page-header {
+                padding: 40px 0 20px;
+            }
+            
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+            
+            .checkout-form-container, .order-summary-container {
+                padding: 25px 20px;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .nav-list {
+                justify-content: space-between;
+            }
+            
+            .nav-item {
+                flex: 1;
+            }
+            
+            .nav-link {
+                justify-content: center;
+                padding: 8px 5px;
+            }
+            
+            .nav-link span {
+                display: none;
+            }
+            
+            .logo-text span:first-child {
+                display: none;
+            }
+            
+            .progress-step {
+                width: 20%;
+            }
+            
+            .step-label {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Logo and Navigation -->
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                </div>
+                <div class="logo-text">
+                    <span>Shop</span><span>Smart</span>
+                </div>
+            </a>
+            
+            <nav>
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">
+                            <i class="fas fa-home"></i>
+                            <span>Home</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="products.html" class="nav-link">
+                            <i class="fas fa-box"></i>
+                            <span>Products</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="categories.html" class="nav-link">
+                            <i class="fas fa-th-large"></i>
+                            <span>Categories</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="deals.html" class="nav-link">
+                            <i class="fas fa-tag"></i>
+                            <span>Deals</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="new-arrivals.html" class="nav-link">
+                            <i class="fas fa-star"></i>
+                            <span>New Arrivals</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-link">
+                            <i class="fas fa-info-circle"></i>
+                            <span>About</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="user-actions">
+                <button class="action-btn" id="searchBtn">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="action-btn" id="userBtn">
+                    <i class="fas fa-user"></i>
+                </button>
+                <button class="action-btn" id="wishlistBtn">
+                    <i class="fas fa-heart"></i>
+                </button>
+                <button class="action-btn cart-btn" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">3</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Checkout Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="cart.html">Cart</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Checkout</span>
+            </div>
+            <h1 class="page-title fade-in">Secure Checkout</h1>
+            <p class="page-subtitle fade-in">Complete your purchase with confidence. Your payment information is protected with bank-level security.</p>
+        </div>
+    </section>
+
+    <!-- Checkout Progress -->
+    <section class="container checkout-progress">
+        <div class="progress-steps">
+            <div class="progress-bar" id="progressBar" style="width: 25%;"></div>
+            
+            <div class="progress-step active" data-step="1">
+                <div class="step-circle">1</div>
+                <div class="step-label">Information</div>
+            </div>
+            
+            <div class="progress-step" data-step="2">
+                <div class="step-circle">2</div>
+                <div class="step-label">Shipping</div>
+            </div>
+            
+            <div class="progress-step" data-step="3">
+                <div class="step-circle">3</div>
+                <div class="step-label">Payment</div>
+            </div>
+            
+            <div class="progress-step" data-step="4">
+                <div class="step-circle">4</div>
+                <div class="step-label">Review</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Container -->
+    <section class="container checkout-container">
+        <!-- Checkout Form -->
+        <div class="checkout-form-container fade-in">
+            <!-- Step 1: Customer Information -->
+            <div class="form-section active" id="step1">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div>
+                        <h2 class="section-title">Customer Information</h2>
+                        <p class="section-subtitle">Tell us about yourself to personalize your shopping experience.</p>
+                    </div>
+                </div>
+                
+                <form id="customerInfoForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">First Name <span class="required">*</span></label>
+                            <input type="text" class="form-input" id="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Last Name <span class="required">*</span></label>
+                            <input type="text" class="form-input" id="lastName" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Email Address <span class="required">*</span></label>
+                        <input type="email" class="form-input" id="email" required>
+                        <small style="color: #666; font-size: 14px; margin-top: 5px; display: block;">Order confirmation will be sent to this email</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Phone Number <span class="required">*</span></label>
+                        <input type="tel" class="form-input" id="phone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Address <span class="required">*</span></label>
+                        <input type="text" class="form-input" id="address" placeholder="Street address" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">City <span class="required">*</span></label>
+                            <input type="text" class="form-input" id="city" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Zip/Postal Code <span class="required">*</span></label>
+                            <input type="text" class="form-input" id="zipCode" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Country <span class="required">*</span></label>
+                            <select class="form-select" id="country" required>
+                                <option value="">Select Country</option>
+                                <option value="US">United States</option>
+                                <option value="CA">Canada</option>
+                                <option value="UK">United Kingdom</option>
+                                <option value="AU">Australia</option>
+                                <option value="DE">Germany</option>
+                                <option value="FR">France</option>
+                                <option value="JP">Japan</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">State/Province <span class="required">*</span></label>
+                            <input type="text" class="form-input" id="state" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-checkbox">
+                        <input type="checkbox" id="createAccount">
+                        <label for="createAccount">
+                            Create a ShopSmart account for faster checkout
+                            <small>You'll receive order updates and exclusive offers</small>
+                        </label>
+                    </div>
+                    
+                    <div class="form-checkbox">
+                        <input type="checkbox" id="newsletter">
+                        <label for="newsletter">
+                            Subscribe to our newsletter
+                            <small>Get updates on new products, special offers, and shopping tips</small>
+                        </label>
+                    </div>
+                </form>
+                
+                <div class="checkout-navigation">
+                    <div></div>
+                    <button class="btn btn-primary" id="nextToShipping">
+                        Continue to Shipping
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Step 2: Shipping Method -->
+            <div class="form-section" id="step2">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <div>
+                        <h2 class="section-title">Shipping Method</h2>
+                        <p class="section-subtitle">Choose how you want your items delivered.</p>
+                    </div>
+                </div>
+                
+                <div class="shipping-options">
+                    <div class="shipping-option selected" data-method="standard">
+                        <input type="radio" class="shipping-radio" name="shippingMethod" id="standardShipping" checked>
+                        <div class="shipping-details">
+                            <div class="shipping-title">
+                                <span>Standard Shipping</span>
+                                <span class="shipping-price">$4.99</span>
+                            </div>
+                            <div class="shipping-time">Delivery in 5-7 business days</div>
+                        </div>
+                    </div>
+                    
+                    <div class="shipping-option" data-method="express">
+                        <input type="radio" class="shipping-radio" name="shippingMethod" id="expressShipping">
+                        <div class="shipping-details">
+                            <div class="shipping-title">
+                                <span>Express Shipping</span>
+                                <span class="shipping-price">$9.99</span>
+                            </div>
+                            <div class="shipping-time">Delivery in 2-3 business days</div>
+                        </div>
+                    </div>
+                    
+                    <div class="shipping-option" data-method="overnight">
+                        <input type="radio" class="shipping-radio" name="shippingMethod" id="overnightShipping">
+                        <div class="shipping-details">
+                            <div class="shipping-title">
+                                <span>Overnight Shipping</span>
+                                <span class="shipping-price">$19.99</span>
+                            </div>
+                            <div class="shipping-time">Delivery by tomorrow <span class="shipping-badge">Recommended</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="shipping-option" data-method="pickup">
+                        <input type="radio" class="shipping-radio" name="shippingMethod" id="storePickup">
+                        <div class="shipping-details">
+                            <div class="shipping-title">
+                                <span>Store Pickup</span>
+                                <span class="shipping-price">FREE</span>
+                            </div>
+                            <div class="shipping-time">Pick up at your nearest ShopSmart store</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Delivery Instructions (Optional)</label>
+                    <textarea class="form-textarea" id="deliveryInstructions" placeholder="Add special delivery instructions, leave at door, etc."></textarea>
+                </div>
+                
+                <div class="checkout-navigation">
+                    <button class="btn btn-secondary" id="backToInfo">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Information
+                    </button>
+                    <button class="btn btn-primary" id="nextToPayment">
+                        Continue to Payment
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Step 3: Payment Method -->
+            <div class="form-section" id="step3">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <div>
+                        <h2 class="section-title">Payment Method</h2>
+                        <p class="section-subtitle">Choose your preferred payment option.</p>
+                    </div>
+                </div>
+                
+                <div class="payment-methods">
+                    <div class="payment-method selected" data-method="card">
+                        <div class="payment-icon">
+                            <i class="far fa-credit-card"></i>
+                        </div>
+                        <div class="payment-name">Credit Card</div>
+                    </div>
+                    
+                    <div class="payment-method" data-method="paypal">
+                        <div class="payment-icon">
+                            <i class="fab fa-paypal"></i>
+                        </div>
+                        <div class="payment-name">PayPal</div>
+                    </div>
+                    
+                    <div class="payment-method" data-method="applepay">
+                        <div class="payment-icon">
+                            <i class="fab fa-apple-pay"></i>
+                        </div>
+                        <div class="payment-name">Apple Pay</div>
+                    </div>
+                    
+                    <div class="payment-method" data-method="googlepay">
+                        <div class="payment-icon">
+                            <i class="fab fa-google-pay"></i>
+                        </div>
+                        <div class="payment-name">Google Pay</div>
+                    </div>
+                </div>
+                
+                <!-- Card Payment Form -->
+                <div class="card-payment-form" id="cardPaymentForm">
+                    <div class="card-icons">
+                        <div class="card-icon-item">
+                            <i class="fab fa-cc-visa"></i>
+                        </div>
+                        <div class="card-icon-item">
+                            <i class="fab fa-cc-mastercard"></i>
+                        </div>
+                        <div class="card-icon-item">
+                            <i class="fab fa-cc-amex"></i>
+                        </div>
+                        <div class="card-icon-item">
+                            <i class="fab fa-cc-discover"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="card-preview">
+                        <div class="card-chip"></div>
+                        <div class="card-number">•••• •••• •••• <span id="cardPreviewLast4">1234</span></div>
+                        <div class="card-details">
+                            <div>
+                                <div>CARDHOLDER NAME</div>
+                                <div class="card-name" id="cardPreviewName">JOHN DOE</div>
+                            </div>
+                            <div>
+                                <div>EXPIRES</div>
+                                <div class="card-expiry" id="cardPreviewExpiry">12/25</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <form id="cardPaymentDetails">
+                        <div class="form-group">
+                            <label class="form-label">Cardholder Name <span class="required">*</span></label>
+                            <input type="text" class="form-input" id="cardName" placeholder="As shown on card" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Card Number <span class="required">*</span></label>
+                            <input type="text" class="form-input" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Expiration Date <span class="required">*</span></label>
+                                <input type="text" class="form-input" id="cardExpiry" placeholder="MM/YY" maxlength="5" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">CVV <span class="required">*</span></label>
+                                <input type="text" class="form-input" id="cardCVV" placeholder="123" maxlength="4" required>
+                                <small style="color: #666; font-size: 14px; margin-top: 5px; display: block;">3 or 4 digits on back of card</small>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- PayPal/Other Payment Methods -->
+                <div class="alternative-payment" id="alternativePayment" style="display: none;">
+                    <div style="text-align: center; padding: 40px 20px;">
+                        <div style="font-size: 60px; color: var(--primary); margin-bottom: 20px;">
+                            <i class="fab fa-paypal"></i>
+                        </div>
+                        <h3 style="color: var(--dark); margin-bottom: 15px;">You'll be redirected to PayPal</h3>
+                        <p style="color: #666; line-height: 1.6; max-width: 400px; margin: 0 auto;">
+                            After reviewing your order, you'll be redirected to PayPal to complete your payment securely.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="form-checkbox">
+                    <input type="checkbox" id="savePayment" checked>
+                    <label for="savePayment">
+                        Save this payment method for future purchases
+                        <small>Your card information is stored securely</small>
+                    </label>
+                </div>
+                
+                <div class="checkout-navigation">
+                    <button class="btn btn-secondary" id="backToShipping">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Shipping
+                    </button>
+                    <button class="btn btn-primary" id="nextToReview">
+                        Review Order
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Step 4: Order Review -->
+            <div class="form-section" id="step4">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <div>
+                        <h2 class="section-title">Order Review</h2>
+                        <p class="section-subtitle">Please review your order before placing it.</p>
+                    </div>
+                </div>
+                
+                <div style="background: rgba(67, 97, 238, 0.02); border-radius: 12px; padding: 25px; margin-bottom: 30px;">
+                    <h3 style="color: var(--dark); margin-bottom: 15px; font-size: 18px;">Shipping Information</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <div style="font-size: 14px; color: #666; margin-bottom: 5px;">Name</div>
+                            <div id="reviewName" style="font-weight: 600;">John Doe</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 14px; color: #666; margin-bottom: 5px;">Email</div>
+                            <div id="reviewEmail" style="font-weight: 600;">john.doe@example.com</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 14px; color: #666; margin-bottom: 5px;">Phone</div>
+                            <div id="reviewPhone" style="font-weight: 600;">+1 (555) 123-4567</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 14px; color: #666; margin-bottom: 5px;">Shipping Method</div>
+                            <div id="reviewShipping" style="font-weight: 600;">Standard Shipping</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <div style="font-size: 14px; color: #666; margin-bottom: 5px;">Address</div>
+                        <div id="reviewAddress" style="font-weight: 600;">123 Main St, New York, NY 10001, United States</div>
+                    </div>
+                </div>
+                
+                <div style="background: rgba(67, 97, 238, 0.02); border-radius: 12px; padding: 25px; margin-bottom: 30px;">
+                    <h3 style="color: var(--dark); margin-bottom: 15px; font-size: 18px;">Payment Information</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <div style="font-size: 14px; color: #666; margin-bottom: 5px;">Payment Method</div>
+                            <div id="reviewPaymentMethod" style="font-weight: 600;">Credit Card</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 14px; color: #666; margin-bottom: 5px;">Card Number</div>
+                            <div id="reviewCardNumber" style="font-weight: 600;">•••• •••• •••• 1234</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-checkbox">
+                    <input type="checkbox" id="termsAgreement" required>
+                    <label for="termsAgreement">
+                        I agree to the <a href="#" style="color: var(--primary);">Terms of Service</a> and <a href="#" style="color: var(--primary);">Privacy Policy</a>
+                        <small>By placing your order, you agree to our terms and conditions</small>
+                    </label>
+                </div>
+                
+                <div class="checkout-navigation">
+                    <button class="btn btn-secondary" id="backToPayment">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Payment
+                    </button>
+                    <button class="btn btn-success" id="placeOrder">
+                        <i class="fas fa-lock"></i>
+                        Place Order Securely
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Step 5: Success -->
+            <div class="form-section" id="step5">
+                <div class="success-step">
+                    <div class="success-icon-large">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h2 class="success-title">Order Confirmed!</h2>
+                    <p class="success-message">Thank you for your purchase. Your order has been received and is being processed. You'll receive a confirmation email shortly with your order details.</p>
+                    
+                    <div class="order-details-card">
+                        <h3><i class="fas fa-receipt"></i> Order Details</h3>
+                        <div class="order-info-row">
+                            <span class="order-info-label">Order Number:</span>
+                            <span class="order-info-value" id="orderNumber">#SMART-7842</span>
+                        </div>
+                        <div class="order-info-row">
+                            <span class="order-info-label">Date:</span>
+                            <span class="order-info-value" id="orderDate">October 26, 2023</span>
+                        </div>
+                        <div class="order-info-row">
+                            <span class="order-info-label">Total:</span>
+                            <span class="order-info-value" id="orderTotal">$427.97</span>
+                        </div>
+                        <div class="order-info-row">
+                            <span class="order-info-label">Estimated Delivery:</span>
+                            <span class="order-info-value" id="orderDelivery">November 2, 2023</span>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                        <a href="index.html" class="btn btn-primary">
+                            <i class="fas fa-home"></i>
+                            Continue Shopping
+                        </a>
+                        <a href="order-tracking.html" class="btn btn-secondary">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Track Order
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Order Summary -->
+        <div class="order-summary-container fade-in">
+            <div class="summary-header">
+                <div class="summary-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                </div>
+                <h2 class="summary-title">Order Summary</h2>
+            </div>
+            
+            <div class="order-items">
+                <div class="order-item">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Premium Wireless Headphones" class="order-item-img">
+                    <div class="order-item-info">
+                        <div class="order-item-name">Premium Wireless Headphones</div>
+                        <div class="order-item-meta">
+                            <span>Qty: 1</span>
+                            <span class="order-item-price">$149.99</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="order-item">
+                    <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Smart Fitness Watch Pro" class="order-item-img">
+                    <div class="order-item-info">
+                        <div class="order-item-name">Smart Fitness Watch Pro</div>
+                        <div class="order-item-meta">
+                            <span>Qty: 1</span>
+                            <span class="order-item-price">$229.99</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="order-item">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Organic Cotton T-Shirt Pack" class="order-item-img">
+                    <div class="order-item-info">
+                        <div class="order-item-name">Organic Cotton T-Shirt Pack</div>
+                        <div class="order-item-meta">
+                            <span>Qty: 2</span>
+                            <span class="order-item-price">$49.99</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="summary-details">
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>$429.97</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span id="shippingCost">$4.99</span>
+                </div>
+                <div class="summary-row discount">
+                    <span>Discount (SAVE10)</span>
+                    <span>-$43.00</span>
+                </div>
+                <div class="summary-row savings">
+                    <span>Total Savings</span>
+                    <span>$120.00</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span id="orderTotalValue">$427.96</span>
+                </div>
+            </div>
+            
+            <div class="security-badge">
+                <div class="security-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="security-text">
+                    <h4>Secure Checkout</h4>
+                    <p>Your payment information is encrypted and secure. We never store your credit card details.</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; color: #666; font-size: 14px;">
+                <i class="fas fa-lock" style="color: var(--success); margin-right: 8px;"></i>
+                256-bit SSL Encryption
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <div class="logo-text">
+                            <span>Shop</span><span>Smart</span>
+                        </div>
+                    </a>
+                    <p style="margin-top: 20px; color: rgba(255, 255, 255, 0.8);">Your personalized shopping destination with AI-powered recommendations tailored to your preferences.</p>
+                    <div class="social-icons" style="margin-top: 25px;">
+                        <a href="#" style="background: #3b5998;"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="background: #1da1f2;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="background: #e1306c;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="background: #0077b5;"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="products.html"><i class="fas fa-chevron-right"></i> Products</a></li>
+                        <li><a href="categories.html"><i class="fas fa-chevron-right"></i> Categories</a></li>
+                        <li><a href="deals.html"><i class="fas fa-chevron-right"></i> Deals</a></li>
+                        <li><a href="new-arrivals.html"><i class="fas fa-chevron-right"></i> New Arrivals</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Customer Service</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Shipping Policy</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Returns & Exchanges</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 20px;">Subscribe to get special offers, free giveaways, and personalized recommendations.</p>
+                    <form class="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="Your email address" required>
+                        <button type="submit" class="newsletter-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 ShopSmart. All rights reserved. | Designed with <i class="fas fa-heart" style="color: var(--secondary);"></i> for personalized shopping experiences.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3 class="cart-title">Your Cart</h3>
+            <button class="close-cart" id="closeCart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be added here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </
